@@ -1,0 +1,114 @@
+{
+  "candidate_pool": "All in-stock catalog items except the query seed",
+  "cold_start_boost_applied": 0.0,
+  "cold_start_recommendation_coverage": 0.3,
+  "eligible_query_count": 24221,
+  "evaluated_at": "2026-10-23T20:40:27",
+  "evaluation_note": "Simulated item cold-start: all interactions for the seeded held-out item subset are excluded from training. Metadata TF-IDF, training-only popularity, transaction-backed item-item cosine, and a fixed ImageNet ResNet50 plus metadata late-fusion baseline use the same customer queries and in-stock candidate catalog. ResNet50 weights are pretrained on ImageNet, not fashion data; the multimodal projection/triplet model was not used. The original transaction file and product sales history are read-only.",
+  "heldout_item_count": 676,
+  "hit_rate_at_10": 0.5,
+  "holdout_fraction": 0.2,
+  "integrity_checks": {
+    "catalog_metadata_and_images_preserved": true,
+    "heldout_items_absent_from_training": true,
+    "saved_item_matrix_bypassed": true,
+    "stock_filter_passed": true,
+    "training_popularity_recomputed_without_test_interactions": true
+  },
+  "max_queries": 10,
+  "method_results": {
+    "binary_item_item_cosine": {
+      "method": "binary_item_item_cosine",
+      "metrics": {
+        "hit_rate_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "precision_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_10": 0.0
+      },
+      "queries_without_recommendations": 0,
+      "query_count": 10,
+      "recommendation_count": 92,
+      "status": "evaluated"
+    },
+    "imagenet_resnet50_metadata_late_fusion": {
+      "method": "imagenet_resnet50_metadata_late_fusion",
+      "metrics": {
+        "hit_rate_at_10": 0.5,
+        "mrr_at_10": 0.2208,
+        "ndcg_at_10": 0.2897,
+        "precision_at_10": 0.06,
+        "precision_at_5": 0.1,
+        "recall_at_10": 0.5
+      },
+      "queries_without_recommendations": 0,
+      "query_count": 10,
+      "recommendation_count": 100,
+      "status": "evaluated"
+    },
+    "metadata_tfidf": {
+      "method": "content_metadata_fallback",
+      "metrics": {
+        "hit_rate_at_10": 0.5,
+        "mrr_at_10": 0.1625,
+        "ndcg_at_10": 0.2432,
+        "precision_at_10": 0.06,
+        "precision_at_5": 0.1,
+        "recall_at_10": 0.5
+      },
+      "queries_without_recommendations": 0,
+      "query_count": 10,
+      "recommendation_count": 100,
+      "status": "evaluated"
+    },
+    "training_transaction_popularity": {
+      "method": "training_transaction_popularity",
+      "metrics": {
+        "hit_rate_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "precision_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_10": 0.0
+      },
+      "queries_without_recommendations": 0,
+      "query_count": 10,
+      "recommendation_count": 100,
+      "status": "evaluated"
+    }
+  },
+  "metric_definitions": {
+    "cold_start_boost": "Disabled in this comparison so each method is ranked without an unmatched score adjustment.",
+    "cold_start_recommendation_coverage": "Returned products with zero training-split interactions divided by all returned recommendation slots.",
+    "denominators": "Ranking metrics are macro-averaged over sampled_query_count; item relevance is distinct per customer. Precision uses fixed k even if fewer than k products are returned. Coverage/compliance divide by recommendation_count.",
+    "hit_rate_at_10": "Fraction of sampled queries with at least one relevant item in the first 10.",
+    "mrr_at_10": "Reciprocal rank of the first relevant item through rank 10, or zero if none; averaged across sampled queries.",
+    "ndcg_at_10": "Binary-relevance DCG through rank 10 divided by ideal DCG for the query's relevant-item count, averaged across sampled queries.",
+    "precision_at_k": "Relevant returned items in the first k positions divided by fixed k, averaged across sampled queries.",
+    "query_unit": "One query per sampled customer: the latest training interaction is the seed; all distinct in-stock held-out items interacted with by that customer are binary relevant targets.",
+    "recall_at_10": "Relevant returned items in the first 10 divided by that query's distinct in-stock held-out relevant items; averaged across sampled queries.",
+    "stock_filter_compliance": "Available returned products divided by all returned recommendation slots; unavailable means out of stock or stock_count <= 0."
+  },
+  "mrr_at_10": 0.2208,
+  "ndcg_at_10": 0.2897,
+  "out_of_stock_test_interactions_excluded": 0,
+  "precision_at_10": 0.06,
+  "precision_at_5": 0.1,
+  "query_sampling": "eligible customers ordered by SHA-256 of customer ID",
+  "random_seed": 42,
+  "recall_at_10": 0.5,
+  "recommendation_count": 100,
+  "recommendation_method": "imagenet_resnet50_metadata_late_fusion",
+  "sampled_query_count": 10,
+  "sampled_relevant_target_count": 11,
+  "source_file": "prepared_transactions.csv",
+  "split_method": "seeded_random_item_grouped_interaction_holdout",
+  "status": "evaluated",
+  "stock_filter_compliance": 1.0,
+  "test_interaction_count": 58316,
+  "test_users_without_training_seed": 19016,
+  "train_interaction_count": 241684,
+  "training_item_count": 2701,
+  "visual_seed_query_count": 10
+}

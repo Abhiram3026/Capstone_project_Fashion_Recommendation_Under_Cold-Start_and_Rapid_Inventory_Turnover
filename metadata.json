@@ -1,0 +1,6 @@
+{
+  "name": "Fashion Recommendation Under Cold-Start and Rapid Inventory Turnover",
+  "description": "Multimodal AI fashion recommendation system addressing cold-start and rapid turnover using visual features and metadata embeddings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
